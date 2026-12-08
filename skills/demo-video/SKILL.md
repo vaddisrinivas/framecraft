@@ -254,6 +254,23 @@ cubic-bezier(0.16, 1, 0.3, 1)
 
 ---
 
+### Fast-Cut and Frame-Exact Scenes
+
+By default a scene is recorded in real time, so fast animations (under ~0.3s) can drift or skip. For frame-exact output, define `window.__seek` in the scene. framecraft then calls it with each frame's time in seconds before the screenshot, with no waiting between frames:
+
+```html
+<script>
+window.__seek = (t) => {
+  // Freeze every CSS animation at time t (delays count from scene start).
+  for (const a of document.getAnimations()) { a.pause(); a.currentTime = t * 1000; }
+  // Drive anything JS-based from t too, e.g. a counter:
+  document.getElementById("n").textContent = Math.round(286 * Math.min(1, t / 0.75));
+};
+</script>
+```
+
+Use it for music videos and teasers: pick a BPM where a bar is a whole number of frames (150 BPM at 30 fps = 48 frames per bar), make every scene a whole number of bars, set `"transition": "cut"`, and do transitions inside each scene (slam-in at the start, whip-out in the last 0.12s). Cuts then land exactly on the beat.
+
 ## Browser Mockup Scenes
 
 For product demos that show a web UI in action. See `templates/browser-mockup.html` and `templates/browser-groups.html`.
