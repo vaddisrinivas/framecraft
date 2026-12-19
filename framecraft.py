@@ -368,10 +368,17 @@ def render_scene_frames(
         # Wait for fonts + initial paint
         page.wait_for_timeout(300)
 
+        # Deterministic mode: a scene that defines window.__seek(seconds) is stepped to each
+        # frame's exact time instead of being recorded in real time (no drift on fast animation).
+        seek = page.evaluate("typeof window.__seek === 'function'")
+
         for frame in range(total_frames):
             frame_path = os.path.join(output_dir, f"scene{scene_index:02d}-frame{frame:04d}.png")
+            if seek:
+                page.evaluate("t => window.__seek(t)", frame / fps)
             page.screenshot(path=frame_path)
-            page.wait_for_timeout(int(interval_ms))
+            if not seek:
+                page.wait_for_timeout(int(interval_ms))
 
             # Progress every 30 frames
             if frame > 0 and frame % 30 == 0:

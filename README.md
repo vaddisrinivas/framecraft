@@ -94,6 +94,8 @@ Reusable HTML scenes from the [gTabs](https://github.com/vaddisrinivas/gtabs) de
 
 Your LLM can use these as starting points or write entirely custom HTML scenes.
 
+Scenes that define `window.__seek(t)` are rendered frame-exact: framecraft calls it with each frame's time instead of recording in real time, so fast cuts and beat-synced animation don't drift. See "Fast-Cut and Frame-Exact Scenes" in `SKILL.md`.
+
 ## Self-demo
 
 The `scenes/framecraft-demo/` directory contains the scenes used to create framecraft's own demo video — portal animations, chat mockups, pipeline diagrams, and a meta self-reference. A working example of what the plugin produces.
